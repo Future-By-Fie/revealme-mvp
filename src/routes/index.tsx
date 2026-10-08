@@ -25,7 +25,7 @@ function Landing() {
     const t = setInterval(() => setI((x) => (x + 1) % REVEAL_STAGES.length), 1800);
     return () => clearInterval(t);
   }, []);
-  const level = REVEAL_STAGES[i];
+  const level = REVEAL_STAGES[i] ?? 0;
 
   return (
     <div className="min-h-screen">

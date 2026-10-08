@@ -40,7 +40,7 @@ function Chat() {
     setText("");
     update((s) => ({ ...s, messages: { ...s.messages, [id]: [...(s.messages[id] ?? []), { from: "me", text: t, at: Date.now() }] } }));
     // Simulated demo reply
-    setTimeout(() => update((s) => ({ ...s, messages: { ...s.messages, [id]: [...(s.messages[id] ?? []), { from: "them", text: DEMO_REPLIES[Math.floor(Math.random() * DEMO_REPLIES.length)], at: Date.now() }] } })), 1400);
+    setTimeout(() => update((s) => ({ ...s, messages: { ...s.messages, [id]: [...(s.messages[id] ?? []), { from: "them", text: DEMO_REPLIES[Math.floor(Math.random() * DEMO_REPLIES.length)] ?? "Ha, I like that.", at: Date.now() }] } })), 1400);
   };
 
   return (

@@ -5,7 +5,7 @@ const REASONS = ["Inappropriate messages", "Fake profile", "Harassment", "Undera
 
 /** Lightweight modal for Report / Block confirmation. */
 export function SafetyDialog({ kind, name, onClose, onConfirm }: { kind: "report" | "block"; name: string; onClose: () => void; onConfirm: (reason: string) => void }) {
-  const [reason, setReason] = useState(REASONS[0]);
+  const [reason, setReason] = useState<string>(REASONS[0] ?? "Something else");
   return (
     <div className="fixed inset-0 z-50 grid place-items-end bg-ink/40 p-4 sm:place-items-center" role="dialog" aria-modal="true" aria-labelledby="safety-title" onKeyDown={(e) => e.key === "Escape" && onClose()}>
       <div className="fade-up w-full max-w-md rounded-3xl bg-card p-6 shadow-soft">

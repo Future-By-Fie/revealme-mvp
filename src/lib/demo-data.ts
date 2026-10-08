@@ -70,7 +70,7 @@ export function seedConnections(): Record<string, ConnectionState> {
       { promptId: "sunday", mine: "Slow morning, no plans" },
       { promptId: "trip", mine: "Somewhere by the sea" },
     ], mutual: false },
-    jonas: { level: 100, answered: PROMPTS.map((p) => ({ promptId: p.id, mine: p.options[0] })), mutual: true },
+    jonas: { level: 100, answered: PROMPTS.map((p) => ({ promptId: p.id, mine: p.options[0] ?? "" })), mutual: true },
   };
 }
 

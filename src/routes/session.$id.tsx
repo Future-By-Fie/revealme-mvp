@@ -46,6 +46,7 @@ function Session() {
   const answer = (promptId: string, mine: string) => {
     update((s) => {
       const cur = s.connections[id];
+      if (!cur) return s;
       const level = nextLevel(cur.level);
       return { ...s, connections: { ...s.connections, [id]: { ...cur, level, answered: [...cur.answered, { promptId, mine }], mutual: isMutual(level, p.connectsBack) } } };
     });
@@ -104,7 +105,11 @@ function Session() {
 
           <div className="flex flex-wrap gap-2 border-t pt-4">
             <Button variant="ghost" size="sm" onClick={() => {
-              update((s) => ({ ...s, connections: { ...s.connections, [id]: { ...s.connections[id], ended: true } } }));
+              update((s) => {
+                const cur = s.connections[id];
+                if (!cur) return s;
+                return { ...s, connections: { ...s.connections, [id]: { ...cur, ended: true } } };
+              });
               navigate({ to: "/connections" });
             }}>End session</Button>
             <Button variant="danger" size="sm" onClick={() => setDialog("report")}><Flag className="h-4 w-4" aria-hidden />Report</Button>
