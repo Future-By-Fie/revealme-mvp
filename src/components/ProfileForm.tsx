@@ -22,15 +22,17 @@ function readImage(file: File): Promise<string> {
   });
 }
 
+type Errors = Partial<Record<"name" | "age" | "bio", string>>;
+
 export function ProfileForm({ initial, submitLabel, onSubmit }: { initial?: MyProfile | null; submitLabel: string; onSubmit: (p: MyProfile) => void }) {
   const [p, setP] = useState<MyProfile>(initial ?? { name: "", age: 0, bio: "", blurPhoto: true, showAge: true, discoverable: true });
   const [ageStr, setAgeStr] = useState(initial?.age ? String(initial.age) : "");
-  const [err, setErr] = useState<Record<string, string>>({});
+  const [err, setErr] = useState<Errors>({});
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
     const age = Number(ageStr);
-    const errors: Record<string, string> = {};
+    const errors: Errors = {};
     if (!p.name.trim()) errors.name = "Please add your first name.";
     if (!ageStr || Number.isNaN(age)) errors.age = "Please add your age.";
     else if (age < 18) errors.age = "RevealMe is for adults 18 and over.";
