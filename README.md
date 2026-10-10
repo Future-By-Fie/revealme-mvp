@@ -25,11 +25,23 @@ Not included (by design): payments, AI matching, video, push notifications, real
 - `docs/schema.sql` — planned data model (profiles, connections, reveal_sessions, interactions, messages, reports, blocks).
 - `src/routes/` — one file per screen; `src/components/` — shared UI.
 
-## Setup
+## Local development (demo / prototype only)
+This is a **local demo prototype**, not a production app.
+
+Prerequisites:
+- [Bun](https://bun.sh) 1.3+ (package manager; lockfile is `bun.lock`)
+- Node.js 22+ (some tooling runs on Node)
+
+Commands:
 ```
-bun install
-bun run dev
+bun install --frozen-lockfile   # install exact locked dependencies
+bun run dev                     # start dev server
+bun run lint                    # ESLint + Prettier check
+bun run test                    # Vitest unit tests (incl. src/lib/reveal.test.ts)
+bun run build                   # production build (no deployment)
 ```
+
+CI: `.github/workflows/ci.yml` runs install, lint, test and build on pushes to `main` and on pull requests. It does not deploy.
 
 ## Moving to a real backend
 1. Enable a database + email/password auth.
@@ -37,8 +49,10 @@ bun run dev
 3. Replace `useStore` calls with server functions, keeping screen components unchanged.
 4. Serve **server-side blurred** image variants per reveal level.
 
-## Known limitations
-- **The blur is not secure.** The full image is sent to the browser and blurred with CSS. Do not use with real photos.
-- Data lives in one browser; no accounts, no real other users.
+## Known limitations (privacy & security)
+**Not production ready.** Do not use with real people or real photos.
+- **The full image reaches the browser.** The blur is applied with CSS; anyone can view the original via dev tools. CSS blur is **not a security boundary**.
+- **Demo data and local state only.** All other people are fictional; everything is stored in this browser's `localStorage`.
+- **No production auth or backend.** There are no accounts, no real other users, no server.
+- **Report and Block are not production services.** Reports are stored locally and never reviewed; blocks only hide people in this browser.
 - Demo replies and "connects back" behaviour are simulated.
-- Reports are stored locally and not reviewed.
