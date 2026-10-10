@@ -25,15 +25,30 @@ function Messages() {
 
   return (
     <AppShell title="Messages">
-      {ready && list.length === 0 && <p className="py-16 text-center text-muted-foreground">Messages open once a connection is mutual.</p>}
+      {ready && list.length === 0 && (
+        <p className="py-16 text-center text-muted-foreground">
+          Messages open once a connection is mutual.
+        </p>
+      )}
       <ul className="divide-y rounded-2xl border bg-card">
         {list.map(({ p, last }) => (
           <li key={p.id}>
-            <Link to="/messages/$id" params={{ id: p.id }} className="flex items-center gap-4 p-4 hover:bg-muted">
-              <RevealPhoto src={p.photo} level={100} alt={p.name} className="h-12 w-12 shrink-0 rounded-full" />
+            <Link
+              to="/messages/$id"
+              params={{ id: p.id }}
+              className="flex items-center gap-4 p-4 hover:bg-muted"
+            >
+              <RevealPhoto
+                src={p.photo}
+                level={100}
+                alt={p.name}
+                className="h-12 w-12 shrink-0 rounded-full"
+              />
               <div className="min-w-0">
                 <p className="font-medium">{p.name}</p>
-                <p className="truncate text-sm text-muted-foreground">{last ? `${last.from === "me" ? "You: " : ""}${last.text}` : "Say hello"}</p>
+                <p className="truncate text-sm text-muted-foreground">
+                  {last ? `${last.from === "me" ? "You: " : ""}${last.text}` : "Say hello"}
+                </p>
               </div>
             </Link>
           </li>

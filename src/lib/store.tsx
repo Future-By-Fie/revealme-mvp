@@ -29,10 +29,20 @@ export type AppState = {
 
 const KEY = "revealme-demo-v1";
 const initial = (): AppState => ({
-  profile: null, passed: [], connections: seedConnections(), messages: seedMessages(), blocked: [], reports: [],
+  profile: null,
+  passed: [],
+  connections: seedConnections(),
+  messages: seedMessages(),
+  blocked: [],
+  reports: [],
 });
 
-type Ctx = { state: AppState; ready: boolean; update: (fn: (s: AppState) => AppState) => void; reset: () => void };
+type Ctx = {
+  state: AppState;
+  ready: boolean;
+  update: (fn: (s: AppState) => AppState) => void;
+  reset: () => void;
+};
 const StoreCtx = createContext<Ctx | null>(null);
 
 export function StoreProvider({ children }: { children: ReactNode }) {
@@ -43,13 +53,19 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     try {
       const raw = localStorage.getItem(KEY);
       if (raw) setState(JSON.parse(raw));
-    } catch { /* ignore corrupt storage */ }
+    } catch {
+      /* ignore corrupt storage */
+    }
     setReady(true);
   }, []);
 
   useEffect(() => {
     if (!ready) return;
-    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* quota (large photo) */ }
+    try {
+      localStorage.setItem(KEY, JSON.stringify(state));
+    } catch {
+      /* quota (large photo) */
+    }
   }, [state, ready]);
 
   return (
